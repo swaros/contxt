@@ -67,34 +67,21 @@ tasks are a collection of scripts they are depending to the current directory. t
 ## task create and run 
 ### basic use case
 #### create  a new task
-with `contxt create` you can create a simple task file.
-this will look like this
+Run `contxt create task` to create `.contxt.yml` in the current directory.
+The shorter `contxt create` command does the same thing. Both leave an existing file unchanged.
+
 ````yaml
 task:
-  - id: script
+  - id: "my_task"
     script:
-      - echo "hello world"
+      - echo "Hello World"
 ````
 #### list and run a task
-with `contxt run` you will see all targets they can be started. 
+Use `contxt run` to list the available tasks, even outside a workspace.
+Run the example task to print `Hello World`.
 
 ````bash
-:> contxt run
-used taskfile:	/home/user/project/.contxt.yml
-tasks count:  	1
-existing targets:
-	 script
-````
-
->in this case it doesn't matter if you are in the workspace where the current path is assigned to or not. if a task exists in this path, it can be used.
-
-to start the task just add the name to the run option `contxt run script`
-
-````bash
-contxt run script
-[exec:async] script /home/user/project/.contxt.yml
-     script :   hello world 
-[done] script
+contxt run my_task
 ````
 ### extended use-case 
 you can also run multiple targets sequentially 
