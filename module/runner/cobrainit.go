@@ -128,6 +128,12 @@ func (c *SessionCobra) GetCreateCmd() *cobra.Command {
 			return nil
 		},
 	}
+	createCmd.AddCommand(&cobra.Command{
+		Use:   "task",
+		Short: "create a .contxt.yml file with an example task",
+		Args:  cobra.NoArgs,
+		RunE:  createCmd.RunE,
+	})
 	createCmd.AddCommand(c.GetCreateImportCmd())
 	return createCmd
 }

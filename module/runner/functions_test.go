@@ -1178,7 +1178,19 @@ func TestCreate(t *testing.T) {
 		t.Errorf("Expected no error, got '%v'", err)
 	}
 
-	// first create new context file
+	if err := runCobraCmd(app, "create task"); err != nil {
+		t.Fatal(err)
+	}
+	if err := runCobraCmd(app, "run my_task"); err != nil {
+		t.Fatal(err)
+	}
+	assertInMessage(t, output, "Hello World")
+	output.ClearAndLog()
+
+	// Exercise the original command without an existing task file.
+	if err := os.Remove(removeFilePath); err != nil {
+		t.Fatal(err)
+	}
 	if err := runCobraCmd(app, "create"); err != nil {
 		t.Errorf("Expected no error, got '%v'", err)
 	}
